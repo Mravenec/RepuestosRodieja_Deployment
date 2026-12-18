@@ -9,7 +9,7 @@ Applies to **`smoke-local`**, **`qa-uat`**, **ship-vs-batch (after UAT)**, **`re
 3. Lead with **Open this URL:** / **Click:** / **Run this command:** (or a single yes/no ask).
 4. Put the **single** URL, click target, or command in **one** fenced block right after. **Paths relative to the human’s current shell cwd** (or absolute). Never nest `1. Local/repuestosRodieja_Local` if they are already there. On Windows imports, prefer full CPython path — not MySQL Shell’s `python.exe`.
 5. **`Open this URL:` fence = bare URL only.** Example good fence contents: `https://repuestos.tuprimernegocio.org`. **Forbidden** in that fence: arrows or path crumbs, button names, or multi-step trails. Those are later messages with **`Click:`** only.
-6. Wait for the human reply before the next instruction.
+6. Wait for the human reply before the next instruction. When they confirm a step, record it on the feature card with `board.mjs evidence` before the next instruction — `.agents/specs/smoke-evidence-in-summary.md`.
 7. **UI when the product can; console when it must.**
 8. Never a bare URL/command with no lead-in.
 9. Approving one **feature** smoke does not approve another feature. Product tickets are not human-smoked.

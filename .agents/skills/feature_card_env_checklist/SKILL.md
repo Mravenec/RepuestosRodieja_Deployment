@@ -33,7 +33,7 @@ node scripts/board.mjs issue create <epic> --title "feature/{n}-{slug}" --role o
 
 ## After each env `move`
 
-`board.mjs move` **auto-syncs** the feature checklist to the destination column (catch-up). Agents do not need a separate `checklist <id> n` for env hops. Still attach `evidence` when there is something to show. Human gates still require real approve + `human-authorized` where the harness demands it.
+`board.mjs move` **auto-syncs** the feature checklist to the destination column (catch-up) and adds History `checklist synced to column <id> (items 1-N)`. Agents do not need a separate `checklist <id> n` for env hops. If the panel still shows those boxes open after a move, stop and run `checklist-sync` before the next hop. Each human-confirmed smoke step is `evidence` on the feature card before the next instruction — `.agents/specs/smoke-evidence-in-summary.md`. Human gates still require real approve + `human-authorized` where the harness demands it.
 
 ## Repair (wrong template or stuck 0/N)
 

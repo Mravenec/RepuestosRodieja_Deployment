@@ -46,6 +46,16 @@ History line example: `checklist synced to column qa-uat (items 1–4)`.
 
 Auto-sync may mark several boxes in one move (intentional catch-up). That is **not** exposed as CLI `checklist 1,2,3` (batch still forbidden for manual marks).
 
+## Enforcement
+
+`board.mjs move` calls `syncFeatureChecklist` for a `feature/…` card and writes History `checklist synced to column <id> (items 1-N)`. A move that leaves those boxes open did not sync. Before the next hop, from Local `.linear/`:
+
+```bash
+node scripts/board.mjs checklist-sync <FEATURE-ID>
+```
+
+That rewrites the boxes to the card’s **current** column (`production` → items 1–7, including ship-alone skipping batch UAT). It does not move the card. Item 8 stays open until Production land leaves `production`.
+
 ## Detection
 
 A card is a feature card when:
@@ -57,7 +67,7 @@ A card is a feature card when:
 
 ## Evidence vs auto-check
 
-Auto-check records **board progress**. It does **not** replace human smoke truth or agent QA. Agents should still attach `evidence` for meaningful env hops when there is code/command/result to show. Never invent `human-authorized` because a box is checked.
+Auto-check records **board progress**. It does **not** replace human smoke truth or agent QA. Each human-confirmed smoke step is `evidence` on the feature card before the next instruction — `.agents/specs/smoke-evidence-in-summary.md`. Never invent `human-authorized` because a box is checked.
 
 ## Env QA failure
 

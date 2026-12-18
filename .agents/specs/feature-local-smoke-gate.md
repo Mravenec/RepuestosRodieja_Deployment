@@ -34,6 +34,8 @@ human-authorized: Local feature smoke OK on _epic — <what human confirmed>
 
 If the human has not said the smoke passed, **stop** and give one smoke instruction (`.agents/specs/human-smoke-instructions.md`).
 
+Each confirmed step of that smoke is recorded on the feature card before the next instruction, so `/api/epic/{n}/summary` shows it — `.agents/specs/smoke-evidence-in-summary.md`.
+
 ## Related
 
 - `promote-unified-feature.md` — column order  

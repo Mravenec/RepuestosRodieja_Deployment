@@ -21,6 +21,17 @@ If a **`feature/{n}-{slug}`** fails QA on an environment line, that broken merge
    - **Single feature:** card → **`production`** → both mains.
    - **Batch:** card may sit in **`next-release`** with the **repaired** tip so `release/{MM.DD}` gets the fixed branch, not the broken one.
 
+## Environment-only defect
+
+Some failures cannot appear on Local. Example: Export stays disabled on Development because that schema is `repuestos_rodieja_development`, while Local's schema is `repuestos_rodieja` and the same button already worked there.
+
+1. Still repair on Local **`feature/{n}-{slug}`** (the worktree). Do not edit Local `main`. Do not leave the fix only on `features/{development,stage,UAT}`.
+2. Put that same product tip back on the environment that failed. Protected files stay the destination's.
+3. The human re-checks **that** environment. Do not rewind the card to `smoke-local` when Local cannot show the bug.
+4. Later hops still run in order. Do not skip Stage or UAT because Development was re-checked.
+
+When the same screen fails on Local too, use the full rewind above (remove the bad merge, human `smoke-local`, then every hop again).
+
 ## Wrong (no)
 
 - Leave the broken merge on `features/UAT` and “fix forward” only on Local without cleaning the env line.

@@ -44,8 +44,9 @@ Promote order (steady state):
 6. **`completed`** → epic **`summarize`** (mark feature-card checklists so board shows **100%**, not ~92%).
 
 **`smoke-local` is human and once per feature** (after integrate on `_epic`). **Hard stop:** no Dev / Stage / UAT until the human approves that smoke — `.agents/specs/feature-local-smoke-gate.md`. Do **not** invent `human-authorized` or credit pre-integrate ticket exports.  
+Each confirmed smoke step is `board.mjs evidence` on the feature card so `/api/epic/{n}/summary` shows it — `.agents/specs/smoke-evidence-in-summary.md`. History alone does not count.  
 **Environment QA** smokes the **unified** `feature/{n}-{slug}` only. Do **not** smoke `ticket/…` through Dev/Stage/UAT.  
-If UAT (or Dev/Stage) fails: **remove** the bad merge from env lines that have it → fix on Local **`feature/{n}-{slug}`** → human smoke-local again → **full** Dev → Stage → UAT again (no skip) — `.agents/specs/env-qa-failure-recovery.md`. Do not carry a broken tip into `next-release` / Production.  
+If UAT (or Dev/Stage) fails: fix on Local **`feature/{n}-{slug}`**, not on `main` and not only on the env branch. When Local can show the same bug, remove that merge from the env lines, human smoke-local again, then **full** Dev → Stage → UAT (no skip). When the bug exists only because that env's schema or ports differ, put the repaired feature tip back on that env (protected files stay) and re-check there; later hops still run — `.agents/specs/env-qa-failure-recovery.md`. Do not carry a broken tip into `next-release` / Production.  
 **Pre-land:** GUI-export a dated Production `.sql.gz` before land/EC2 restart when DDL (recommended always) — `.agents/specs/production-pre-land-db-backup.md`.  
 After every successful Production land, refresh local Docker DBs from a Production dump.  
 **Local↔Prod product parity:** same land unit on both mains **after Production smoke** — `.agents/specs/local-prod-product-parity.md` + `production-smoke-before-local-main.md`.  

@@ -1,0 +1,28 @@
+# Nested app checkouts (each has its own GitHub remote). Keep empty shells on disk
+# via .gitkeep; do not nest product history into this deployment repository.
+1. Local/**
+!1. Local/.gitkeep
+2. development/**
+!2. development/.gitkeep
+3. stage/**
+!3. stage/.gitkeep
+4. UAT/**
+!4. UAT/.gitkeep
+5. Produccion/**
+!5. Produccion/.gitkeep
+
+# Runtime noise if anything is ever tracked under environment folders
+**/node_modules/
+**/.worktrees/
+**/target/
+**/.linear/node_modules/
+**/.linear/ui/node_modules/
+**/.linear/ui/dist/
+**/.linear/agents/claims.json
+**/__pycache__/
+**/.DS_Store
+**/Thumbs.db
+*.log
+**/.env
+**/.env.local
+**/*.sql.gz
